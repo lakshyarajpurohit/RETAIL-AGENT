@@ -149,7 +149,7 @@ with st.sidebar:
     col1.metric("Products", len(inv_data))
     col2.metric("Orders", len(ord_data))
 
-    st.info("**Simulation Date:** May 01, 2026")
+    st.info("**Simulation Date:** 10 DEC, 2026")
 
     with st.expander("📄 Return Policy"):
         st.write("**Normal items:** 14 days — Full refund")
@@ -180,7 +180,7 @@ with st.sidebar:
 
 # ── Main UI ───────────────────────────────────────────────────────────────────
 st.title("🛍️ Retail AI Assistant")
-st.caption("Powered by CrewAI · Groq LLaMA 3.3 · Two specialized agents")
+st.caption("Powered by CrewAI · Groq GPT-OSS-20B · Two specialized agents")
 
 tab1, tab2, tab3 = st.tabs(["💬 AI Assistant", "📊 Inventory Explorer", "📦 Order History"])
 

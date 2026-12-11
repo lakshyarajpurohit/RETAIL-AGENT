@@ -8,7 +8,7 @@ data_manager = RetailDataManager()
 CURRENT_DATE = datetime(2026, 5, 1)
 
 
-@tool
+@tool("search_products")
 def search_products(query: str, size: str = None, max_price: float = None, prefer_sale: bool = False) -> str:
     """
     Search the product catalog by style, occasion, or tag keywords (e.g. 'modest evening lace').
@@ -70,7 +70,7 @@ def search_products(query: str, size: str = None, max_price: float = None, prefe
     return "\n".join(lines)
 
 
-@tool
+@tool("get_product")
 def get_product(product_id: str) -> str:
     """
     Fetch complete details for a specific product using its Product ID (e.g. P0042).
@@ -99,7 +99,7 @@ def get_product(product_id: str) -> str:
     )
 
 
-@tool
+@tool("get_order")  
 def get_order(order_id: str) -> str:
     """
     Retrieve order details (date, product, size, amount paid) for a given Order ID (e.g. O0005).
@@ -127,7 +127,7 @@ def get_order(order_id: str) -> str:
     )
 
 
-@tool
+@tool("evaluate_return")
 def evaluate_return(order_id: str) -> str:
     """
     Evaluate whether an order is eligible for a return or exchange.

@@ -12,9 +12,11 @@ load_dotenv()
 # ── LLM ──────────────────────────────────────────────────────────────────────
 llm_instance = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY"),
-    model_name="llama-3.3-70b-versatile",
-    temperature=0.1
+    model="qwen/qwen3.8-27b",
+    temperature=0.1,
+    max_tokens=1024
 )
+
 
 # ── Agent 1: Personal Shopper ─────────────────────────────────────────────────
 shopper_agent = Agent(
@@ -124,7 +126,7 @@ def _run_crew_with_logs(agent, task_obj):
             verbose=True
         )
         result = crew.kickoff()
-        response = str(result)
+        response = result.raw if hasattr(result, 'raw') else str(result)
     finally:
         sys.stdout = old_stdout
 
